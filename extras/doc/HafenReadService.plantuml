@@ -1,0 +1,43 @@
+' Copyright (C) 2024 - present JRama, Hochschule Karlsruhe
+' Lizenz: GNU General Public License, v3 oder neuer
+
+@startuml HafenReadService
+
+skinparam classAttributeIconSize 0
+
+package org.springframework.stereotype {
+    annotation Service
+}
+
+package java.util {
+    interface Collection<T>
+    class Map<K,V>
+}
+
+package com.acme.hafen {
+
+    package entity {
+        class Hafen <<entity>>
+    }
+
+    package repository {
+        class HafenRepository <<control>> <<@Repository>>
+    }
+
+    package service #DDDDDD {
+        class HafenReadService <<control>> <<@Service>> {
+            + Collection<Hafen> findAll()
+            + Collection<Hafen> findByName(String name)
+            + Hafen findByUnLocode(String unLocode)
+        }
+
+        HafenReadService --> HafenRepository : verwendet
+        HafenReadService ..> Collection
+        HafenReadService ..> Map
+        HafenReadService ..> Hafen
+    }
+}
+
+hide empty members
+footer (c) JRama
+@enduml

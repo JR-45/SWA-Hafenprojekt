@@ -1,0 +1,35 @@
+' Copyright (C) 2024 - present JRama, Hochschule Karlsruhe
+' Lizenz: GNU General Public License, v3 oder neuer
+
+@startuml HafenWriteService
+
+skinparam classAttributeIconSize 0
+
+package org.springframework.stereotype {
+    annotation Service
+}
+
+package com.acme.hafen {
+
+    package entity {
+        class Hafen <<entity>>
+    }
+
+    package repository {
+        class HafenRepository <<control>> <<@Repository>>
+    }
+
+    package service #DDDDDD {
+        class HafenWriteService <<control>> <<@Service>> {
+            + Hafen create(Hafen hafen)
+            + void update(String unLocode, Hafen hafen)
+        }
+
+        HafenWriteService --> HafenRepository : verwendet
+        HafenWriteService ..> Hafen
+    }
+}
+
+hide empty members
+footer (c) JRama
+@enduml

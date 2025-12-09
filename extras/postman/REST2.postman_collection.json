@@ -1,0 +1,202 @@
+{
+  "info": {
+    "name": "Hafen-API",
+    "description": "REST-Schnittstelle für Hafen-API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Hafen suchen nach ID",
+      "item": [
+        {
+          "name": "Vorhandene ID 11111111-1111-1111-1111-111111111111",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statuscode 200', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Content-Type application/json', () => {",
+                  "    const contentType = pm.response.headers.get('Content-Type');",
+                  "    pm.expect(contentType).to.be.equal('application/json');",
+                  "});",
+                  "pm.test('ID im Self-Link', () => {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.id).to.eql('11111111-1111-1111-1111-111111111111');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{api_url}}/hafen/11111111-1111-1111-1111-111111111111",
+              "host": [
+                "{{api_url}}"
+              ],
+              "path": [
+                "hafen",
+                "11111111-1111-1111-1111-111111111111"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Nicht vorhandene ID 55555555-5555-5555-5555-555555555555",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statuscode 404', () => {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test('Fehlermeldung prüfen', () => {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.message).to.include('Not Found');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{api_url}}/hafen/55555555-5555-5555-5555-555555555555",
+              "host": [
+                "{{api_url}}"
+              ],
+              "path": [
+                "hafen",
+                "55555555-5555-5555-5555-555555555555"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Alle Räume abfragen",
+      "item": [
+        {
+          "name": "Alle Räume abrufen",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statuscode 200', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Content-Type application/json', () => {",
+                  "    const contentType = pm.response.headers.get('Content-Type');",
+                  "    pm.expect(contentType).to.be.equal('application/json');",
+                  "});",
+                  "pm.test('Daten sind eine Liste', () => {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{api_url}}/raeume",
+              "host": [
+                "{{api_url}}"
+              ],
+              "path": [
+                "raeume"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Hafen suchen mit Query-Params",
+      "item": [
+        {
+          "name": "Hafen mit Namen suchen",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Statuscode 200', () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Name im Ergebnis prüfen', () => {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body[0].name).to.include('TestHafen');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{api_url}}/raeume?name=TestHafen",
+              "host": [
+                "{{api_url}}"
+              ],
+              "path": [
+                "raeume"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "TestHafen"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "api_url",
+      "value": "http://localhost:8080/api"
+    }
+  ]
+}

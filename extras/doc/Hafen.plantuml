@@ -1,0 +1,72 @@
+@startuml
+title Hafen Domänenmodell
+
+enum HafenType {
+    CONTAINER
+    BINNEN
+    UNIVERSAL
+    OEL
+    FISCHEREI
+    PASSAGIER
+    WERFT
+}
+
+enum NutzungsType {
+    FRACHT
+    PASSAGIER
+    FISCHEREI
+    SPORTBOOT
+    MILITAERISCH
+    INDUSTRIE
+    MISCHNUTZUNG
+}
+
+enum BesitzartType {
+    EIGENTUM
+    PACHT
+    MIETE
+}
+
+class Standort {
+    plz: String
+    ort: String
+    land: String
+    gewaesser: String
+}
+
+class Betreiber {
+    email: String
+    name: String
+    telefon: String
+    website: URL
+    besitzart: BesitzartType
+}
+
+class Ankunft {
+    schiffsname: String
+    ankunftszeit: LocalDateTime
+}
+
+class Hafen <<entity>> {
+    name: String
+    unLocode: String
+    kategorie: int
+    baujahr: int
+    anzahlLiegeplaetze: int
+    website: URL
+    flaecheQm: int
+    hafenType: HafenType
+    nutzungsType: NutzungsType
+    terminale: List<String>
+}
+
+Hafen *--> "1" Standort
+Hafen *--> "1" Betreiber
+Hafen *--> "0..*" Ankunft
+Betreiber .up.> BesitzartType
+Hafen .up.> HafenType
+Hafen .up.> NutzungsType
+
+hide empty members
+footer (c) JRama
+@enduml

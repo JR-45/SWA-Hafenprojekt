@@ -1,0 +1,62 @@
+' Copyright (C) 2024 - present JRama, Hochschule Karlsruhe
+' Lizenz: GNU General Public License, v3 oder neuer
+
+@startuml HafenGetController
+
+skinparam classAttributeIconSize 0
+
+package org.springframework {
+    package web.bind.annotation {
+        annotation "@RestController"
+        annotation "@RequestMapping"
+        annotation "@PathVariable"
+        annotation "@RequestParam"
+        annotation "@ExceptionHandler"
+        annotation "@ResponseStatus"
+        annotation "@ControllerAdvice"
+    }
+
+    package http {
+        class ResponseEntity<T>
+    }
+}
+
+package java.util {
+    interface Collection<T>
+}
+
+package com.acme.hafen {
+
+    package entity {
+        class Hafen
+    }
+
+    package service {
+        class HafenReadService <<control>> <<@Service>>
+        class NotFoundException
+    }
+
+    package controller #DDDDDD {
+        class HafenGetController <<boundary>> <<@RestController>> {
+            + Collection<Hafen> get()
+            + Collection<Hafen> getByNameParam(@RequestParam name: String)
+            + Collection<Hafen> getByNamePath(@PathVariable name: String)
+            + Hafen getByUnLocodeParam(@RequestParam unLocode: String)
+            + Hafen getByUnLocodePath(@PathVariable unLocode: String)
+        }
+
+        class GlobalErrorHandler <<@ControllerAdvice>> {
+            + Map<String, String> handleInvalidJson(HttpMessageNotReadableException)
+        }
+
+        HafenGetController --> HafenReadService : verwendet
+        HafenGetController ..> Hafen
+        HafenGetController ..> Collection
+
+        GlobalErrorHandler ..> NotFoundException
+    }
+}
+
+hide empty members
+footer (c) JRama
+@enduml

@@ -1,0 +1,71 @@
+' Copyright (C) 2024 - present JRama, Hochschule Karlsruhe
+' Lizenz: GNU General Public License, v3 oder neuer
+
+@startuml HafenWriteController
+
+skinparam classAttributeIconSize 0
+
+package org.springframework {
+    package stereotype {
+        annotation "@Controller"
+    }
+
+    package web.bind {
+        class MethodArgumentNotValidException
+
+        package annotation {
+            annotation "@RequestMapping"
+            annotation "@PathVariable"
+            annotation "@RequestBody"
+            annotation "@ExceptionHandler"
+            annotation "@PostMapping"
+            annotation "@PutMapping"
+        }
+    }
+
+    package http {
+        class ResponseEntity<T>
+        class ProblemDetail
+
+        package converter {
+            class HttpMessageNotReadableException
+        }
+    }
+}
+
+package jakarta.servlet.http {
+    interface HttpServletRequest
+}
+
+package com.acme.hafen {
+
+    package service {
+        class HafenWriteService <<control>> <<@Service>>
+        class NotFoundException
+    }
+
+    package controller #DDDDDD {
+        class HafenDTO <<entity>>
+
+        class HafenWriteController <<boundary>> <<@Controller>> <<@RequestMapping>> {
+            + ResponseEntity<Void> post(@RequestBody dto: HafenDTO, req: HttpServletRequest)
+            + void put(@PathVariable unLocode: String, @RequestBody dto: HafenDTO)
+            + ProblemDetail onConstraintViolations(MethodArgumentNotValidException ex, HttpServletRequest req)
+            + ProblemDetail onMessageNotReadable(HttpMessageNotReadableException ex, HttpServletRequest req)
+            + ProblemDetail onNotFound(NotFoundException ex, HttpServletRequest req)
+        }
+
+        HafenWriteController --> HafenWriteService : verwendet
+        HafenWriteController ..> HafenDTO
+        HafenWriteController ..> NotFoundException
+        HafenWriteController ..> HttpServletRequest
+        HafenWriteController ..> ResponseEntity
+        HafenWriteController ..> ProblemDetail
+        HafenWriteController ..> HttpMessageNotReadableException
+        HafenWriteController ..> MethodArgumentNotValidException
+    }
+}
+
+hide empty members
+footer (c) JRama
+@enduml
